@@ -93,7 +93,7 @@ export function EmiEstimator() {
     <section
       id="emi-estimator"
       aria-labelledby="emi-estimator-heading"
-      className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 lg:p-10"
+      className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:rounded-3xl sm:p-8 lg:p-10"
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
@@ -269,20 +269,20 @@ export function EmiEstimator() {
                 </div>
               </div>
 
-              <dl className="mt-6 grid grid-cols-1 gap-4 border-t border-white/15 pt-5 sm:grid-cols-3">
+              <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-white/15 pt-5 sm:grid-cols-3">
                 <div>
                   <dt className="text-xs text-slate-300">Principal Amount</dt>
-                  <dd className="mt-1 font-display text-base font-bold text-white">
+                  <dd className="mt-1 font-display text-sm font-bold text-white sm:text-base">
                     {formatInr(calculation.principal)}
                   </dd>
                 </div>
                 <div>
                   <dt className="text-xs text-slate-300">Total Interest</dt>
-                  <dd className="mt-1 font-display text-base font-bold text-emerald-300">
+                  <dd className="mt-1 font-display text-sm font-bold text-emerald-300 sm:text-base">
                     {formatInr(calculation.totalInterest)}
                   </dd>
                 </div>
-                <div>
+                <div className="col-span-2 sm:col-span-1">
                   <dt className="text-xs text-slate-300">Total Repayment</dt>
                   <dd className="mt-1 font-display text-base font-bold text-white">
                     {formatInr(calculation.totalRepayment)}

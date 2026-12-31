@@ -36,7 +36,7 @@ export function BrandLogo({ variant = "dark", className = "" }: BrandLogoProps) 
         width={2000}
         height={750}
         priority
-        className="h-11 w-auto object-contain sm:h-12"
+        className="h-9 w-auto object-contain sm:h-12"
       />
     </span>
   );

@@ -11,7 +11,7 @@ export function SiteFooter() {
 
   return (
     <footer className="border-t border-slate-800 bg-[#102D52] text-slate-200">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 py-10 pb-20 sm:px-6 sm:py-14 lg:px-8 lg:pb-14">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand & Divisions */}
           <div className="space-y-4">

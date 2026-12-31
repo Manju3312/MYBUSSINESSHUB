@@ -257,39 +257,60 @@ export default function PowerSolutionsPage() {
               </a>
             </div>
 
-            <div className="mt-8 grid gap-5 sm:grid-cols-3">
-              <div className="rounded-2xl border border-slate-200 bg-[#F4F7FA] p-6">
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                  1 kW Eligible System
-                </p>
-                <p className="mt-2 font-display text-3xl font-extrabold text-[#137B58]">
-                  ₹30,000
-                </p>
-                <p className="mt-1 text-xs text-slate-600">
-                  Provisional central assistance rate
-                </p>
+            <div className="mt-8 grid gap-3.5 sm:grid-cols-3 sm:gap-5">
+              <div className="flex items-center justify-between rounded-2xl border border-slate-200 bg-[#F4F7FA] p-4 sm:block sm:p-6">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                    1 kW Eligible System
+                  </p>
+                  <p className="mt-1 text-xs text-slate-600 sm:hidden">
+                    Provisional central assistance
+                  </p>
+                </div>
+                <div className="text-right sm:text-left">
+                  <p className="font-display text-2xl font-extrabold text-[#137B58] sm:mt-2 sm:text-3xl">
+                    ₹30,000
+                  </p>
+                  <p className="mt-1 hidden text-xs text-slate-600 sm:block">
+                    Provisional central assistance rate
+                  </p>
+                </div>
               </div>
-              <div className="rounded-2xl border border-slate-200 bg-[#F4F7FA] p-6">
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                  2 kW Eligible System
-                </p>
-                <p className="mt-2 font-display text-3xl font-extrabold text-[#137B58]">
-                  ₹60,000
-                </p>
-                <p className="mt-1 text-xs text-slate-600">
-                  Provisional central assistance rate
-                </p>
+              <div className="flex items-center justify-between rounded-2xl border border-slate-200 bg-[#F4F7FA] p-4 sm:block sm:p-6">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                    2 kW Eligible System
+                  </p>
+                  <p className="mt-1 text-xs text-slate-600 sm:hidden">
+                    Provisional central assistance
+                  </p>
+                </div>
+                <div className="text-right sm:text-left">
+                  <p className="font-display text-2xl font-extrabold text-[#137B58] sm:mt-2 sm:text-3xl">
+                    ₹60,000
+                  </p>
+                  <p className="mt-1 hidden text-xs text-slate-600 sm:block">
+                    Provisional central assistance rate
+                  </p>
+                </div>
               </div>
-              <div className="rounded-2xl border border-slate-200 bg-[#F4F7FA] p-6">
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                  3 kW or Above
-                </p>
-                <p className="mt-2 font-display text-3xl font-extrabold text-[#137B58]">
-                  Up to ₹78,000
-                </p>
-                <p className="mt-1 text-xs text-slate-600">
-                  Capped central assistance for residential systems
-                </p>
+              <div className="flex items-center justify-between rounded-2xl border border-slate-200 bg-[#F4F7FA] p-4 sm:block sm:p-6">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                    3 kW or Above
+                  </p>
+                  <p className="mt-1 text-xs text-slate-600 sm:hidden">
+                    Capped residential assistance
+                  </p>
+                </div>
+                <div className="text-right sm:text-left">
+                  <p className="font-display text-2xl font-extrabold text-[#137B58] sm:mt-2 sm:text-3xl">
+                    Up to ₹78,000
+                  </p>
+                  <p className="mt-1 hidden text-xs text-slate-600 sm:block">
+                    Capped central assistance for residential systems
+                  </p>
+                </div>
               </div>
             </div>
 
@@ -333,16 +354,20 @@ export default function PowerSolutionsPage() {
               Specific model availability, dealership terms, and manufacturer
               warranties are confirmed at the time of proposal.
             </p>
-            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-              {SOLAR_BRAND_OPTIONS.map((brand) => (
+            <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
+              {SOLAR_BRAND_OPTIONS.map((brand, idx) => (
                 <div
                   key={brand.name}
-                  className="rounded-2xl border border-slate-200 bg-[#F4F7FA] p-5"
+                  className={`rounded-2xl border border-slate-200 bg-[#F4F7FA] p-4 sm:p-5 ${
+                    idx === SOLAR_BRAND_OPTIONS.length - 1
+                      ? "col-span-2 lg:col-span-1"
+                      : ""
+                  }`}
                 >
-                  <p className="font-display text-base font-bold text-[#102D52]">
+                  <p className="font-display text-sm font-bold text-[#102D52] sm:text-base">
                     {brand.name}
                   </p>
-                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                  <p className="mt-1 text-xs leading-relaxed text-slate-600 sm:mt-1.5">
                     {brand.note}
                   </p>
                 </div>
