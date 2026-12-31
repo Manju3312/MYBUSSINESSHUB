@@ -123,7 +123,7 @@ export function ContactEnquiryForm() {
               setDraftReady(false);
             }}
             placeholder="Your full name"
-            className="mt-1.5 w-full rounded-xl border border-slate-300 bg-[#F4F7FA] px-4 py-3 text-sm text-[#111827] focus:border-[#102D52] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#102D52]/20"
+            className="mt-1.5 w-full rounded-xl border border-slate-300 bg-[#F4F7FA] px-4 py-3 text-base text-[#111827] focus:border-[#102D52] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#102D52]/20 sm:text-sm"
           />
         </div>
 
@@ -146,7 +146,7 @@ export function ContactEnquiryForm() {
                 setDraftReady(false);
               }}
               placeholder="e.g. 9876543210"
-              className="mt-1.5 w-full rounded-xl border border-slate-300 bg-[#F4F7FA] px-4 py-3 text-sm text-[#111827] focus:border-[#102D52] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#102D52]/20"
+              className="mt-1.5 w-full rounded-xl border border-slate-300 bg-[#F4F7FA] px-4 py-3 text-base text-[#111827] focus:border-[#102D52] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#102D52]/20 sm:text-sm"
             />
           </div>
 
@@ -167,7 +167,7 @@ export function ContactEnquiryForm() {
                 setDraftReady(false);
               }}
               placeholder="e.g. Karimnagar"
-              className="mt-1.5 w-full rounded-xl border border-slate-300 bg-[#F4F7FA] px-4 py-3 text-sm text-[#111827] focus:border-[#102D52] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#102D52]/20"
+              className="mt-1.5 w-full rounded-xl border border-slate-300 bg-[#F4F7FA] px-4 py-3 text-base text-[#111827] focus:border-[#102D52] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#102D52]/20 sm:text-sm"
             />
           </div>
         </div>
@@ -186,7 +186,7 @@ export function ContactEnquiryForm() {
               setServiceCategory(e.target.value);
               setDraftReady(false);
             }}
-            className="mt-1.5 w-full rounded-xl border border-slate-300 bg-[#F4F7FA] px-4 py-3 text-sm text-[#111827] focus:border-[#102D52] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#102D52]/20"
+            className="mt-1.5 w-full rounded-xl border border-slate-300 bg-[#F4F7FA] px-4 py-3 text-base text-[#111827] focus:border-[#102D52] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#102D52]/20 sm:text-sm"
           >
             {SERVICE_CATEGORY_OPTIONS.map((option) => (
               <option key={option} value={option}>
@@ -212,7 +212,7 @@ export function ContactEnquiryForm() {
               setDraftReady(false);
             }}
             placeholder="Briefly share your loan requirement or rooftop solar inquiry (no sensitive IDs)."
-            className="mt-1.5 w-full rounded-xl border border-slate-300 bg-[#F4F7FA] px-4 py-3 text-sm text-[#111827] focus:border-[#102D52] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#102D52]/20"
+            className="mt-1.5 w-full rounded-xl border border-slate-300 bg-[#F4F7FA] px-4 py-3 text-base text-[#111827] focus:border-[#102D52] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#102D52]/20 sm:text-sm"
           />
         </div>
       </div>

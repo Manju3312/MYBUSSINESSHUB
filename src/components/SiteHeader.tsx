@@ -27,16 +27,23 @@ export function SiteHeader() {
     <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
       {/* Top utility bar */}
       <div className="bg-[#102D52] text-white">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-1.5 text-xs sm:px-6 lg:px-8">
-          <p className="text-slate-200">
-            Karimnagar, Telangana &middot; Financial Enquiries Across India &amp; Rooftop Solar
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-1.5 text-xs sm:px-6 lg:px-8">
+          <p className="truncate text-slate-200">
+            <span className="sm:hidden">Karimnagar, Telangana</span>
+            <span className="hidden sm:inline">
+              Karimnagar, Telangana &middot; Financial Enquiries Across India
+              &amp; Rooftop Solar
+            </span>
           </p>
-          <div className="flex items-center gap-4">
+          <div className="flex shrink-0 items-center gap-4">
             <a
               href={BUSINESS_INFO.phoneHref}
               className="inline-flex items-center gap-1.5 font-medium text-white transition-colors hover:text-slate-200"
             >
-              <Phone className="h-3.5 w-3.5 text-[#C71F29]" aria-hidden="true" />
+              <Phone
+                className="h-3.5 w-3.5 text-[#C71F29]"
+                aria-hidden="true"
+              />
               <span>{BUSINESS_INFO.phoneDisplay}</span>
             </a>
             <a
@@ -53,11 +60,11 @@ export function SiteHeader() {
       </div>
 
       {/* Main sticky navigation */}
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-3.5 lg:px-8">
         <Link
           href="/"
           aria-label="SMA Business Hub Home"
-          className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[#102D52] focus-visible:ring-offset-2 rounded-lg"
+          className="rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#102D52] focus-visible:ring-offset-2"
         >
           <BrandLogo variant="dark" />
         </Link>
@@ -76,7 +83,7 @@ export function SiteHeader() {
                 href={item.href}
                 className={`rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
                   isActive
-                    ? "bg-[#F4F7FA] text-[#102D52] font-semibold"
+                    ? "bg-[#F4F7FA] font-semibold text-[#102D52]"
                     : "text-slate-700 hover:bg-slate-50 hover:text-[#102D52]"
                 }`}
               >
@@ -106,24 +113,37 @@ export function SiteHeader() {
           </Link>
         </div>
 
-        {/* Mobile menu button */}
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          aria-expanded={mobileOpen}
-          aria-controls="mobile-navigation"
-          aria-label={mobileOpen ? "Close menu" : "Open menu"}
-          className="inline-flex items-center justify-center rounded-xl border border-slate-200 p-2 text-[#102D52] hover:bg-[#F4F7FA] lg:hidden"
-        >
-          {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-        </button>
+        {/* Mobile quick call + menu button */}
+        <div className="flex items-center gap-2 lg:hidden">
+          <a
+            href={BUSINESS_INFO.phoneHref}
+            aria-label={`Call ${BUSINESS_INFO.phoneDisplay}`}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-[#F4F7FA] text-[#102D52] hover:bg-slate-100"
+          >
+            <Phone className="h-4 w-4 text-[#C71F29]" aria-hidden="true" />
+          </a>
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-navigation"
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-[#102D52] hover:bg-[#F4F7FA]"
+          >
+            {mobileOpen ? (
+              <X className="h-5 w-5" />
+            ) : (
+              <Menu className="h-5 w-5" />
+            )}
+          </button>
+        </div>
       </div>
 
       {/* Mobile drawer */}
       {mobileOpen && (
         <div
           id="mobile-navigation"
-          className="border-t border-slate-200 bg-white px-4 pb-6 pt-3 lg:hidden"
+          className="border-t border-slate-200 bg-white px-4 pb-6 pt-3 shadow-lg lg:hidden"
         >
           <nav aria-label="Mobile" className="flex flex-col space-y-1">
             {NAV_LINKS.map((item) => {
@@ -139,7 +159,7 @@ export function SiteHeader() {
                   onClick={() => setMobileOpen(false)}
                   className={`rounded-xl px-4 py-3 text-base font-medium transition-colors ${
                     isActive
-                      ? "bg-[#F4F7FA] text-[#102D52] font-semibold"
+                      ? "bg-[#F4F7FA] font-semibold text-[#102D52]"
                       : "text-slate-700 hover:bg-slate-50"
                   }`}
                 >
